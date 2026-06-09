@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaStudio — Agence Digitale Créative</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1a1a2e;background:#fff;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #eee}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:1.5rem;font-weight:800;color:#0d0d2b;letter-spacing:-.5px}
+.logo span{color:#e63946}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:#444;transition:color .2s}
+.nav-links a:hover{color:#e63946}
+.nav-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#1a1a2e}
+.hero{padding:140px 0 100px;background:linear-gradient(135deg,#0d0d2b 0%,#1a1a3e 50%,#2d1b4e 100%);color:#fff;text-align:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:20px}
+.hero h1 span{color:#e63946}
+.hero p{font-size:1.15rem;color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 36px;font-weight:300}
+.btn{display:inline-block;padding:16px 36px;border-radius:50px;font-weight:600;font-size:.95rem;transition:all .25s}
+.btn-primary{background:#e63946;color:#fff}
+.btn-primary:hover{background:#c5303c;transform:translateY(-2px);box-shadow:0 8px 30px rgba(230,57,70,.35)}
+.btn-outline{border:2px solid rgba(255,255,255,.3);color:#fff;margin-left:12px}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+section{padding:90px 0}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:#e63946;margin-bottom:12px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:#0d0d2b;letter-spacing:-.5px;margin-bottom:16px;line-height:1.2}
+.section-desc{color:#666;max-width:560px;font-size:1.05rem;margin-bottom:48px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.service-card{background:#f8f8fc;border-radius:16px;padding:36px 30px;transition:all .3s;border:1px solid transparent}
+.service-card:hover{border-color:#e63946;transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.service-card .icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#e63946,#ff6b6b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:20px}
+.service-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;color:#0d0d2b}
+.service-card p{color:#666;font-size:.93rem;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#1a1a3e,#2d1b4e);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:6rem}
+.about-text p{color:#555;margin-bottom:16px;font-size:.98rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.stat{text-align:center;padding:20px;background:#f8f8fc;border-radius:12px}
+.stat .number{font-size:1.8rem;font-weight:800;color:#e63946}
+.stat .label{font-size:.8rem;color:#888;margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-item .icon-box{width:48px;height:48px;border-radius:12px;background:#f8f8fc;display:flex;align-items:center;justify-content:center;color:#e63946;font-size:1.1rem;flex-shrink:0}
+.contact-item h4{font-size:.95rem;font-weight:600;color:#0d0d2b;margin-bottom:2px}
+.contact-item p{color:#666;font-size:.9rem}
+form{display:flex;flex-direction:column;gap:16px}
+form input,form textarea{padding:14px 18px;border:1px solid #e0e0e0;border-radius:12px;font-family:inherit;font-size:.95rem;transition:border .2s;outline:none}
+form input:focus,form textarea:focus{border-color:#e63946}
+form textarea{resize:vertical;min-height:130px}
+footer{background:#0d0d2b;color:rgba(255,255,255,.6);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-grid h4{color:#fff;font-size:1rem;margin-bottom:16px}
+.footer-grid p{font-size:.9rem;line-height:1.7}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:.9rem;transition:color .2s}
+.footer-links a:hover{color:#e63946}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:.85rem}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid #eee}
+.nav-links.open{display:flex}
+.nav-toggle{display:block}
+.about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+.hero .btn-outline{margin-left:0;margin-top:12px}
+.stats{grid-template-columns:repeat(3,1fr);gap:10px}
+.btn-outline{display:inline-block}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+<nav>
+<div class="container">
+<a href="#accueil" class="logo">Nexa<span>Studio</span></a>
+<button class="nav-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<ul class="nav-links">
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<div class="container">
+<h1>Transformons vos idées en <span>expériences digitales</span> mémorables</h1>
+<p>Nous concevons des sites web, des applications et des stratégies numériques qui propulsent votre entreprise vers de nouveaux sommets.</p>
+<div>
+<a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+<a href="#services" class="btn btn-outline">Découvrir nos services</a>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<p class="section-label">Nos expertises</p>
+<h2 class="section-title">Des solutions sur mesure pour chaque défi digital</h2>
+<p class="section-desc">Chaque projet est unique. Nous combinons créativité, technologie et stratégie pour livrer des résultats concrets et mesurables.</p>
+<div class="services-grid">
+<div class="service-card">
+<div class="icon"><i class="fas fa-palette"></i></div>
+<h3>Design UI/UX</h3>
+<p>Nos designers créent des interfaces élégantes et intuitives, centrées sur l'utilisateur. De la recherche utilisateur aux prototypes interactifs, chaque détail est pensé pour maximiser l'engagement et la satisfaction de vos visiteurs.</p>
+</div>
+<div class="service-card">
+<div class="icon"><i class="fas fa-code"></i></div>
+<h3>Développement Web</h3>
+<p>Nous développons des sites et applications web performants avec les technologies les plus modernes : React, Vue.js, Node.js. Chaque projet est optimisé pour la vitesse, le référencement et la scalabilité à long terme.</p>
+</div>
+<div class="service-card">
+<div class="icon"><i class="fas fa-mobile-alt"></i></div>
+<h3>Applications Mobiles</h3>
+<p>Conception et développement d'applications iOS et Android natives ou cross-platform. Nous nous assurons que votre application offre une expérience fluide, rapide et fidèle à votre identité de marque.</p>
+</div>
+<div class="service-card">
+<div class="icon"><i class="fas fa-chart-line"></i></div>
+<h3>Marketing Digital</h3>
+<p>Stratégies SEO, campagnes publicitaires ciblées, gestion des réseaux sociaux et analyse de données. Nous augmentons votre visibilité en ligne et transformons les visiteurs en clients fidèles.</p>
+</div>
+<div class="service-card">
+<div class="icon"><i class="fas fa-shield-alt"></i></div>
+<h3>Cybersécurité</h3>
+<p>Audits de sécurité, protection des données et mise en conformité RGPD. Nous sécurisons vos infrastructures numériques pour protéger votre entreprise et la confiance de vos utilisateurs.</p>
+</div>
+<div class="service-card">
+<div class="icon"><i class="fas fa-cloud"></i></div>
+<h3>Cloud & DevOps</h3>
+<p>Migration vers le cloud, automatisation des déploiements et monitoring en temps réel. Nous optimisons votre infrastructure pour réduire les coûts et garantir une disponibilité maximale de vos services.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="apropos" style="background:#f8f8fc">
+<div class="container">
+<div class="about-grid">
+<div class="about-img"><i class="fas fa-rocket"></i></div>
+<div class="about-text">
+<p class="section-label">Qui sommes-nous</p>
+<h2 class="section-title">Une équipe passionnée depuis 2016</h2>
+<p>Fondée à Lyon, NexaStudio est née de la conviction que le digital doit être à la fois beau, fonctionnel et accessible. Notre équipe de 18 professionnels pluridisciplinaires réunit développeurs, designers, stratèges et chefs de projet autour d'une vision commune : l'excellence.</p>
+<p>Nous accompagnons startups, PME et grands groupes dans leur transformation numérique. Notre approche repose sur l'écoute, la transparence et un engagement fort vers la qualité. Chaque projet débute par une phase de compréhension approfondie de vos enjeux métier.</p>
+<p>Depuis huit ans, nous avons livré plus de 200 projets pour des clients dans des secteurs variés : e-commerce, santé, finance, éducation, industrie. Cette diversité nous enrichit et nous permet de croiser les meilleures pratiques pour innover en permanence.</p>
+<div class="stats">
+<div class="stat">
+<div class="number">200+</div>
+<div class="label">Projets livrés</div>
+</div>
+<div class="stat">
+<div class="number">98%</div>
+<div class="label">Clients satisfaits</div>
+</div>
+<div class="stat">
+<div class="number">8 ans</div>
+<div class="label">D'expérience</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label">Parlons de votre projet</p>
+<h2 class="section-title">Prêt à donner vie à votre vision ?</h2>
+<p class="section-desc">Décrivez-nous votre projet et nous vous recontacterons sous 24 heures avec une première proposition adaptée à vos besoins et votre budget.</p>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="contact-item">
+<div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+<div>
+<h4>Notre adresse</h4>
+<p>42 Rue de la République, 69002 Lyon, France</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="icon-box"><i class="fas fa-phone"></i></div>
+<div>
+<h4>Téléphone</h4>
+<p>+33 4 72 10 25 30</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="icon-box"><i class="fas fa-envelope"></i></div>
+<div>
+<h4>Email</h4>
+<p>contact@nexastudio.fr</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="icon-box"><i class="fas fa-clock"></i></div>
+<div>
+<h4>Horaires</h4>
+<p>Lundi — Vendredi, 9h00 — 18h00</p>
+</div>
+</div>
+</div>
+<form id="contactForm">
+<input type="text" placeholder="Votre nom complet" required>
+<input type="email" placeholder="Votre adresse email" required>
+<input type="text" placeholder="Sujet de votre projet">
+<textarea placeholder="Décrivez votre projet, vos objectifs et votre budget estimé..." required></textarea>
+<button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;text-align:center">Envoyer le message</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4>NexaStudio</h4>
+<p>Agence digitale créative basée à Lyon. Nous transformons vos ambitions numériques en réalités concrètes grâce à une équipe experte et passionnée.</p>
+</div>
+<div>
+<h4>Navigation</h4>
+<ul class="footer-links">
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Services</h4>
+<ul class="footer-links">
+<li><a href="#services">Design UI/UX</a></li>
+<li><a href="#services">Développement Web</a></li>
+<li><a href="#services">Applications Mobiles</a></li>
+<li><a href="#services">Marketing Digital</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact</h4>
+<ul class="footer-links">
+<li>42 Rue de la République</li>
+<li>69002 Lyon, France</li>
+<li>+33 4 72 10 25 30</li>
+<li>contact@nexastudio.fr</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 NexaStudio. Tous droits réservés. SIRET : 842 715 369 00012</p>
+</div>
+</div>
+</footer>
+
+<script>
+document.querySelector('.nav-toggle').addEventListener('click', function() {
+document.querySelector('.nav-links').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+link.addEventListener('click', function() {
+document.querySelector('.nav-links').classList.remove('open');
+});
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+var target = document.querySelector(this.getAttribute('href'));
+if (target) {
+var offset = 72;
+var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+window.scrollTo({ top: top, behavior: 'smooth' });
+}
+});
+});
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+e.preventDefault();
+var btn = this.querySelector('button[type="submit"]');
+btn.textContent = 'Message envoyé !';
+btn.style.background = '#27ae60';
+btn.disabled = true;
+setTimeout(function() {
+btn.textContent = 'Envoyer le message';
+btn.style.background = '#e63946';
+btn.disabled = false;
+e.target.reset();
+}, 3000);
+});
+</script>
+</body>
+</html>
